@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Kid Tracker | Mission Control</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <div class="glass-panel" id="setup-modal">
+        <div class="panel-content">
+            <h1>🌟 Little Star Tracker</h1>
+            <p>Enter your little Star's name to begin the mission.</p>
+            <div class="input-group">
+                <input type="text" id="childNameInput" placeholder="e.g., Chinnu, Dumbo...">
+                <button id="start-tracking-btn">Start Tracking</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="main-content">
+        <header class="main-header">
+            <h1>🛰️ Little Star Tracker 🛰️</h1>
+            <p>Tracking: <span id="displayName">...</span></p>
+        </header>
+
+        <main>
+            <div class="glass-panel info-card">
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Tracking Active</span>
+                </div>
+                <div class="coords">
+                    <p><strong>Latitude:</strong> <span id="displayLat">--</span></p>
+                    <p><strong>Longitude:</strong> <span id="displayLng">--</span></p>
+                </div>
+                <div class="location-info">
+                    <p><strong>Location:</strong> <span id="displayLocation">Fetching...</span></p>
+                </div>
+                <div class="last-update">
+                    Last Update: <span id="lastUpdate">Never</span>
+                </div>
+            </div>
+            <br>
+            <div class="glass-panel map-card">
+                <div id="map"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.10.0/firebase-database-compat.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --space-dark: #0f172a;
+    --space-light: #1e293b;
+    --glow-accent: #00aaff;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --glass-bg: rgba(30, 41, 59, 0.6);
+    --shadow-color: rgba(0, 170, 255, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--space-dark);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* instead of center */
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden; /* only hide horizontal */
+    overflow-y: auto;   /* allow vertical scroll */
+}
+
+/* --- Animated Starry Background --- */
+@keyframes move-twink-back { from {background-position:0 0;} to {background-position:-10000px 5000px;} }
+
+#stars, #stars2, #stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent url(https://www.script-tutorials.com/demos/360/images/stars.png) repeat top center;
+    z-index: -2;
+}
+#stars2 { background-image: url(https://www.script-tutorials.com/demos/360/images/twinkling.png); animation: move-twink-back 200s linear infinite; z-index: -1; }
+#stars3 { background-image: url(https://www.script-tutorials.com/demos/360/images/clouds.png); animation: move-twink-back 150s linear infinite; z-index: 0; }
+
+/* --- Glass Panels --- */
+.glass-panel {
+    background: var(--glass-bg);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px 0 var(--shadow-color);
+    padding: 30px 35px;
+    z-index: 10;
+}
+
+/* --- Setup Modal ("Launchpad") --- */
+#setup-modal {
+    text-align: center;
+    max-width: 450px;
+    width: 100%;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+#setup-modal h1 { color: var(--text-primary); margin-bottom: 10px; }
+#setup-modal p { color: var(--text-secondary); margin-bottom: 30px; font-size: 1.1em; }
+
+.input-group { display: flex; flex-direction: column; gap: 15px; }
+
+#childNameInput {
+    background-color: var(--space-light);
+    border: 2px solid var(--space-light);
+    color: var(--text-primary);
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+}
+
+#childNameInput::placeholder { color: var(--text-secondary); }
+#childNameInput:focus {
+    outline: none;
+    border-color: var(--glow-accent);
+    box-shadow: 0 0 15px var(--shadow-color);
+}
+
+#start-tracking-btn {
+    background: var(--glow-accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#start-tracking-btn:hover {
+    box-shadow: 0 0 20px var(--glow-accent);
+    transform: translateY(-3px);
+}
+
+/* --- Main Content ("Mission Control") --- */
+.container {
+    width: 100%;
+    max-width: 600px;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    gap: 25px;
+    opacity: 0;
+    transform: translateY(20px);
+}
+/* === Pattern Background Layer === */
+/* === Fullscreen Pattern Background === */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMTkuNSIgbnVtT2N0YXZlcz0iMTAiIHJlc3VsdD0idHVyYnVsZW5jZSIvPjxmZUNvbXBvc2l0ZSBvcGVyYXRvcj0iaW4iIGluPSJ0dXJidWxlbmNlIiBpbjI9IlNvdXJjZUFscGhhIiByZXN1bHQ9ImNvbXBvc2l0ZSIvPjxmZUNvbG9yTWF0cml4IGluPSJjb21wb3NpdGUiIHR5cGU9Imx1bWluYW5jZVRvQWxwaGEiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJjb21wb3NpdGUiIG1vZGU9ImNvbG9yLWJ1cm4iLz48L2ZpbHRlcj48L2RlZnM+PGcgZmlsdGVyPSJ1cmwoJyNhJykiPjxwYXRoIGZpbGw9IiMyNmIiIGQ9Ik0wIDBoMTAwdjEwMEgweiIvPjxwYXRoIGQ9Ik0wIDB2MTAwaDEwMFYwWiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2U9IiM0OGYiIGZpbGw9IiMwMDAwIi8+PHBhdGggZmlsbD0iIzQ4ZjUiIGQ9Ik01MCAwaDF2MTAwaC0xeiIvPjxwYXRoIGZpbGw9IiM0OGY1IiBkPSJNMCA1MGgxMDB2MUgweiIvPjwvZz48L3N2Zz4="); 
+  mask: linear-gradient(#0004, #000);
+  -webkit-mask: linear-gradient(#0004, #000);
+  z-index: -5; /* keep it behind stars, panels, etc */
+}
+
+
+
+.main-header { text-align: center; }
+.main-header p { color: var(--text-secondary); font-size: 1.1em; }
+.main-header span { color: var(--text-primary); font-weight: 600; }
+
+.info-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.status-indicator { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.status-dot { width: 12px; height: 12px; background: #00ff88; border-radius: 50%; animation: pulse 1.5s infinite; box-shadow: 0 0 10px #00ff88; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.coords p { margin: 5px 0; }
+.coords span { color: var(--text-primary); font-weight: 600; }
+.last-update { font-size: 0.9em; color: var(--text-secondary); }
+
+#map {
+  height: 400px;
+  width: 100%;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  filter: contrast(1) brightness(1.2); /* Increase contrast + slight brightness */
+}
+
+
+
+/* --- Animations & Transitions --- */
+@keyframes fadeIn {
+    to { opacity: 1; transform: scale(1); }
+}
+
+.visible {
+    display: flex !important;
+    animation: fadeIn 0.6s 0.2s ease-out forwards !important;
+}
+
+.hidden {
+    animation: fadeOut 0.4s ease-out forwards !important;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: scale(0.9); display: none; }
+}
